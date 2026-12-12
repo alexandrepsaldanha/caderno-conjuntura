@@ -83,6 +83,7 @@ test_that("o caderno monta a edição de dezembro com os dados disponíveis até
   md <- readLines("edicoes/2026-12.md", encoding = "UTF-8")
   expect_true(any(grepl("Caderno de Conjuntura: dezembro de 2026", md)))
   expect_true(any(grepl("Texto da síntese.", md)))
+  expect_true(any(grepl("![Cartão da edição](cartoes/2026-12.png)", md, fixed = TRUE)))
   expect_true(any(grepl("Copom mantém", md)))
   expect_false(any(grepl("\\bNA\\b", md)))
   expect_true(file.exists("edicoes/README.md"))

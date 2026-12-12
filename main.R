@@ -45,9 +45,12 @@ montar_edicao <- function(mes, mon, bcb, hoje = Sys.Date(), pasta = "edicoes") {
   q$corte <- NULL
   arq_leitura <- file.path(pasta, paste0(mes, "-leitura.md"))
   leitura <- ler_leitura(arq_leitura)
-  escrever_edicao(mes, q, leitura, corte, pasta)
   # o cartão só sai quando a síntese do mês já foi escrita
-  if (file.exists(arq_leitura)) gerar_cartao(mes, q, leitura, corte, file.path(pasta, "cartoes", paste0(mes, ".png")))
+  cartao <- NULL
+  if (file.exists(arq_leitura) &&
+      !is.null(gerar_cartao(mes, q, leitura, corte, file.path(pasta, "cartoes", paste0(mes, ".png")))))
+    cartao <- file.path("cartoes", paste0(mes, ".png"))
+  escrever_edicao(mes, q, leitura, corte, pasta, cartao)
   q
 }
 
