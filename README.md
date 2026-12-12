@@ -14,6 +14,19 @@ Cada edição tem três partes:
 
 O quadro é montado automaticamente. A síntese e os acontecimentos são escritos à mão em `edicoes/AAAA-MM-leitura.md`.
 
+## Cartão da edição
+
+Cada edição com síntese escrita ganha também um cartão-imagem (1080 × 1350 px), em `edicoes/cartoes/AAAA-MM.png`, com a síntese, os seis indicadores e os acontecimentos do mês. Os blocos seguem sempre a mesma ordem (inflação, expectativas, mercado de trabalho, câmbio, incerteza e juros), e a cor da faixa de cada um indica se o indicador piorou, melhorou ou ficou neutro:
+
+| Tema | Piora | Melhora | Neutro |
+|---|---|---|---|
+| Inflação | 12 meses acima do teto | dentro do intervalo e em queda | demais casos |
+| Expectativas | Focus acima do teto | na meta ou abaixo | acima da meta, dentro do intervalo |
+| Mercado de trabalho | alta significativa da desocupação em 12 meses | queda significativa | sem variação significativa |
+| Câmbio | PTAX sobe mais de 2% no mês | cai mais de 2% | variação menor |
+| Incerteza | IIE-Br sobe 1 ponto ou mais no mês | cai 1 ponto ou mais | variação menor |
+| Juros | alta da Selic no mês | corte no mês | mantida |
+
 ## Fontes
 
 | Tema | Indicador | Origem |
@@ -42,11 +55,12 @@ Um workflow do GitHub Actions ([`atualizar.yml`](.github/workflows/atualizar.yml
 │   ├── bcb.R         # SGS (câmbio e Selic) e Focus anual
 │   ├── monitores.R   # leitura dos CSVs dos monitores
 │   ├── quadro.R      # quadro de indicadores
-│   └── caderno.R     # montagem da edição
+│   ├── caderno.R     # montagem da edição
+│   └── cartao.R      # cartão-imagem da edição
 ├── main.R
 ├── tests/testthat/   # teste de ponta a ponta com respostas simuladas das APIs
 ├── dados/            # câmbio, Selic e Focus coletados
-└── edicoes/          # edições, leituras e quadros congelados
+└── edicoes/          # edições, leituras, quadros congelados e cartões
 ```
 
 ## Como reproduzir

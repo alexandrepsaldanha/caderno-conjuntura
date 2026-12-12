@@ -30,6 +30,9 @@ jobs:
         with:
           use-public-rspm: true
 
+      - name: Instalar fonte do cartão
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq fonts-liberation
+
       - name: Instalar pacotes
         run: Rscript -e 'install.packages(c("httr", "jsonlite", "testthat"))'
 

@@ -70,6 +70,16 @@ test_that("o caderno monta a edição de dezembro com os dados disponíveis até
   expect_match(q$indicador[6], "jul-ago-set 2026")                 # o trimestre de dezembro ainda não saiu
   expect_match(q$leitura[6], "\\(significativa\\); renda significativa")
 
+  # campos do cartão
+  expect_equal(q$sinal, c("piora", "piora", "neutro", "neutro", "piora", "melhora"))   # câmbio simulado sobe menos de 2% no mês
+  expect_equal(q$valor[c(2, 3, 6)], c("5,32%", "13,75%", "5,2%"))
+  expect_equal(q$nota[2], "Acima do teto; 2028 em 4,02%")
+  expect_equal(q$nota[3], "Mantida desde set/26")
+  expect_equal(q$rotulo[6], "Desocupação (jul-set/26)")
+  expect_equal(q$nota[6], "Queda significativa em 12 meses; renda real +3,6%")
+  png_ok <- readBin("edicoes/cartoes/2026-12.png", "raw", 8)
+  expect_identical(png_ok[2:4], charToRaw("PNG"))
+
   md <- readLines("edicoes/2026-12.md", encoding = "UTF-8")
   expect_true(any(grepl("Caderno de Conjuntura: dezembro de 2026", md)))
   expect_true(any(grepl("Texto da síntese.", md)))
@@ -91,4 +101,18 @@ test_that("uma edição passada fica congelada", {
   main(c("--sem-coleta", "2026-11"), hoje = as.Date("2026-12-12"), base = base)
   depois <- read.csv("edicoes/quadros/2026-11.csv", stringsAsFactors = FALSE)
   expect_identical(antes, depois)
+  expect_false(file.exists("edicoes/cartoes/2026-11.png"))         # sem leitura, sem cartão
+})
+
+test_that("as regras de cor seguem o combinado", {
+  sel <- data.frame(data = as.Date(c("2026-11-03", "2026-12-10")), valor = c(13.75, 13.25))
+  expect_equal(q_juros(sel, as.Date("2026-12-12"))$sinal, "melhora")
+  expect_equal(q_juros(transform(sel, valor = c(13.75, 14.25)), as.Date("2026-12-12"))$sinal, "piora")
+  pt <- data.frame(data = as.Date(c("2026-11-30", "2026-12-11")), valor = c(5.00, 5.05))
+  expect_equal(q_cambio(pt, as.Date("2026-12-12"))$sinal, "neutro")               # +1%: dentro da faixa de 2%
+  expect_equal(q_cambio(transform(pt, valor = c(5.00, 4.80)), as.Date("2026-12-12"))$sinal, "melhora")
+  iie <- data.frame(data = as.Date(c("2026-10-01", "2026-11-01")), iiebr = c(110, 110.5))
+  expect_equal(q_incerteza(iie, as.Date("2026-11-30"))$sinal, "neutro")
+  expect_equal(trimestre_curto("ago-set-out 2026"), "ago-out/26")
+  expect_equal(itens_no_mes("- a [link](http://x) **b**\n  continua\n- c"), c("a link b continua", "c"))
 })

@@ -6,11 +6,14 @@
 #   Rscript main.R 2026-12       # monta a edição de um mês específico
 #   Rscript main.R --sem-coleta  # usa os dados já coletados em dados/
 #
+# Cada edição com arquivo de leitura ganha também um cartão-imagem em
+# edicoes/cartoes/AAAA-MM.png.
+#
 # A edição do mês corrente é refeita a cada execução. Quando o mês termina, o
 # quadro fica congelado em edicoes/quadros/AAAA-MM.csv, para que revisões
 # posteriores dos dados não mudem o que a edição registrou.
 
-for (f in c("R/bcb.R", "R/monitores.R", "R/quadro.R", "R/caderno.R")) source(f, encoding = "UTF-8")
+for (f in c("R/bcb.R", "R/monitores.R", "R/quadro.R", "R/caderno.R", "R/cartao.R")) source(f, encoding = "UTF-8")
 
 ler_bcb <- function(pasta = "dados") {
   ler <- function(n) utils::read.csv(file.path(pasta, paste0(n, ".csv")), stringsAsFactors = FALSE)
@@ -40,8 +43,11 @@ montar_edicao <- function(mes, mon, bcb, hoje = Sys.Date(), pasta = "edicoes") {
     utils::write.csv(cbind(q, corte = format(corte)), congelado, row.names = FALSE, fileEncoding = "UTF-8")
   }
   q$corte <- NULL
-  leitura <- ler_leitura(file.path(pasta, paste0(mes, "-leitura.md")))
+  arq_leitura <- file.path(pasta, paste0(mes, "-leitura.md"))
+  leitura <- ler_leitura(arq_leitura)
   escrever_edicao(mes, q, leitura, corte, pasta)
+  # o cartão só sai quando a síntese do mês já foi escrita
+  if (file.exists(arq_leitura)) gerar_cartao(mes, q, leitura, corte, file.path(pasta, "cartoes", paste0(mes, ".png")))
   q
 }
 
