@@ -79,6 +79,7 @@ test_that("o caderno monta a edição de dezembro com os dados disponíveis até
   expect_equal(q$nota[6], "Queda significativa em 12 meses; renda real +3,6%")
   png_ok <- readBin("edicoes/cartoes/2026-12.png", "raw", 8)
   expect_identical(png_ok[2:4], charToRaw("PNG"))
+  expect_true(file.exists("edicoes/cartoes/2026-12-quadrado.png"))
 
   md <- readLines("edicoes/2026-12.md", encoding = "UTF-8")
   expect_true(any(grepl("Caderno de Conjuntura: dezembro de 2026", md)))

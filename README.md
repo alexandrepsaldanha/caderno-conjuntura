@@ -16,7 +16,7 @@ O quadro é montado automaticamente. A síntese e os acontecimentos são escrito
 
 ## Cartão da edição
 
-Cada edição com síntese escrita ganha também um cartão-imagem (1080 × 1350 px), em `edicoes/cartoes/AAAA-MM.png`, com a síntese, os seis indicadores e os acontecimentos do mês. Os blocos seguem sempre a mesma ordem (inflação, expectativas, mercado de trabalho, câmbio, incerteza e juros), e a cor da faixa de cada um indica se o indicador piorou, melhorou ou ficou neutro:
+Cada edição com síntese escrita ganha também dois cartões-imagem em `edicoes/cartoes/`: um vertical (1080 × 1350 px, `AAAA-MM.png`), com a síntese, os seis indicadores e os acontecimentos do mês, e um quadrado (1080 × 1080 px, `AAAA-MM-quadrado.png`), só com a síntese e os indicadores, que aparece inteiro no feed do LinkedIn. Os blocos seguem sempre a mesma ordem (inflação, expectativas, mercado de trabalho, câmbio, incerteza e juros), e a cor da faixa de cada um indica se o indicador piorou, melhorou ou ficou neutro:
 
 | Tema | Piora | Melhora | Neutro |
 |---|---|---|---|

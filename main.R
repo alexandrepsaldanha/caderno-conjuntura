@@ -48,8 +48,10 @@ montar_edicao <- function(mes, mon, bcb, hoje = Sys.Date(), pasta = "edicoes") {
   # o cartão só sai quando a síntese do mês já foi escrita
   cartao <- NULL
   if (file.exists(arq_leitura) &&
-      !is.null(gerar_cartao(mes, q, leitura, corte, file.path(pasta, "cartoes", paste0(mes, ".png")))))
+      !is.null(gerar_cartao(mes, q, leitura, corte, file.path(pasta, "cartoes", paste0(mes, ".png"))))) {
     cartao <- file.path("cartoes", paste0(mes, ".png"))
+    gerar_cartao(mes, q, leitura, corte, file.path(pasta, "cartoes", paste0(mes, "-quadrado.png")), "quadrado")
+  }
   escrever_edicao(mes, q, leitura, corte, pasta, cartao)
   q
 }

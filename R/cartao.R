@@ -1,4 +1,7 @@
-# Cartão-imagem da edição (1080 x 1350 px), para LinkedIn e WhatsApp.
+# Cartões-imagem da edição, em dois formatos:
+# - retrato (1080 x 1350 px), com a seção "No mês", para o WhatsApp e a página da edição;
+# - quadrado (1080 x 1080 px), sem "No mês", para o LinkedIn, cujo feed corta
+#   imagens mais altas que 1:1 e esconderia o título e o rodapé.
 # Os números e as cores vêm do quadro; a síntese e os acontecimentos do mês,
 # do arquivo de leitura. A ordem dos blocos é fixa e segue a trilha da
 # conjuntura: os indicadores de cima explicam os juros, que fecham a grade.
@@ -23,7 +26,9 @@ itens_no_mes <- function(txt) {
   trimws(gsub("\\*+", "", it))
 }
 
-gerar_cartao <- function(mes, quadro, leitura, corte, arquivo) {
+gerar_cartao <- function(mes, quadro, leitura, corte, arquivo, formato = c("retrato", "quadrado")) {
+  formato <- match.arg(formato)
+  quadrado <- formato == "quadrado"
   if (!all(CAMPOS_CARTAO %in% names(quadro))) return(invisible(NULL))   # quadro congelado antes do cartão
   if (!requireNamespace("grid", quietly = TRUE)) return(invisible(NULL))
   library(grid)
@@ -34,7 +39,7 @@ gerar_cartao <- function(mes, quadro, leitura, corte, arquivo) {
 
   d <- as.Date(paste0(mes, "-01"))
   mes_titulo <- sprintf("%s de %s", tools::toTitleCase(MESES_LONGOS[as.integer(format(d, "%m"))]), format(d, "%Y"))
-  no_mes <- itens_no_mes(leitura$no_mes)
+  no_mes <- if (quadrado) character(0) else itens_no_mes(leitura$no_mes)
 
   TINTA <- "#1f1f1f"; TINTA2 <- "#5c5c5c"; LINHA <- "#e7e7e7"; AZUL <- "#2a78d6"
   quebra <- function(txt, largura) paste(strwrap(txt, largura), collapse = "\n")
@@ -44,7 +49,7 @@ gerar_cartao <- function(mes, quadro, leitura, corte, arquivo) {
               gp = gpar(fontsize = tam, col = cor, fontface = face, lineheight = lh, fontfamily = FONTE_CARTAO))
 
   dir.create(dirname(arquivo), recursive = TRUE, showWarnings = FALSE)
-  grDevices::png(arquivo, width = 1080, height = 1350, res = 108, type = "cairo")
+  grDevices::png(arquivo, width = 1080, height = if (quadrado) 1080 else 1350, res = 108, type = "cairo")
   on.exit(grDevices::dev.off())
   grid.newpage()
   grid.rect(gp = gpar(fill = "#ffffff", col = NA))
